@@ -20,7 +20,15 @@ let filterImage = function (req, file, cb) {
     }
 }
 let filterExcel = function (req, file, cb) {
-    if (file.mimetype.includes('spreadsheetml')) {
+    let ext = path.extname(file.originalname).toLowerCase()
+    let isExcelFile = file.mimetype.includes('spreadsheetml')
+        || file.mimetype.includes('excel')
+        || file.mimetype.includes('csv')
+        || file.mimetype === 'text/csv'
+        || ext === '.csv'
+        || ext === '.xlsx'
+        || ext === '.xls'
+    if (isExcelFile) {
         cb(null, true)
     } else {
         cb(new Error("file dinh dang khong dung"))

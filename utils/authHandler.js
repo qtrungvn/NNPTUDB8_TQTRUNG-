@@ -32,9 +32,10 @@ module.exports = {
     },
     CheckPermission: function (...requiredRole) {
         return function (req, res, next) {
-            let role = req.user.role.name;
+            let role = String(req.user.role.name || "").toUpperCase();
+            let normalizedRequiredRole = requiredRole.map(item => String(item).toUpperCase());
             console.log(role);
-            if (requiredRole.includes(role)) {
+            if (normalizedRequiredRole.includes(role)) {
                 next();
             } else {
                 res.status(403).send("ban khong co quyen")
